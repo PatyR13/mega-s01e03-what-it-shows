@@ -1,0 +1,1 @@
+import{E as e,f as t,k as n,w as r,z as i}from"../chunks/Bz-5pav-.js";import"../chunks/DV-AOONd.js";var a=e(`<p><a href="/kb/">Open the support knowledge base</a></p>`);function o(e){var o=a();t(`1uha8ag`,e=>{i(()=>{n.title=`Support knowledge base`})}),r(e,o)}export{o as component};

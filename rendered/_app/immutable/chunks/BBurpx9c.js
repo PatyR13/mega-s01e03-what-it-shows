@@ -1,0 +1,1 @@
+import{A as e,B as t,E as n,Y as r,d as i,g as a,n as o,w as s,y as c}from"./Bz-5pav-.js";var l=n(`<aside><!></aside>`);function u(n,u){let d=o(u,`kind`,3,`note`);var f=l(),p=e(f);c(p,()=>u.children),r(f),t(()=>i(f,1,a(d()),`svelte-17bri61`)),s(n,f)}export{u as t};

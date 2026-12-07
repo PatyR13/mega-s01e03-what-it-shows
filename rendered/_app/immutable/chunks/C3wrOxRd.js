@@ -1,0 +1,10 @@
+import{t as e}from"./P3Pd_6ND.js";import{E as t,N as n,j as r,r as i,t as a,w as o}from"./Bz-5pav-.js";import"./DV-AOONd.js";import{t as s}from"./DN-kNcYZ.js";import{t as c}from"./CE-F5RZl.js";import{t as l}from"./DGoMu5BZ.js";var u=e({default:()=>y,metadata:()=>d}),d={layout:`runbook`,title:`0002 · Propose merging by cause, not subject`,owner:`Codex with Patrycja Rybak`,status:`proposed`,reviewed:`2026-12-04T00:00:00.000Z`,signature:`Codex | S01E03 | dedupe proposal | 2026-12-04`},{layout:f,title:p,owner:m,status:h,reviewed:g,signature:_}=d,v=t(`<p><strong>Proposed replacement for:</strong> <a href="/kb/decisions/0001-dedupe-by-subject/">decision 0001</a>.
+The desk has not accepted this proposal. The existing accepted record is preserved.</p> <h2>Why change the rule</h2> <p>The <a href="/kb/incidents/4471-review/">review of #4471</a> shows that a single ticket can contain
+separate causes. The old rule considers only the subject. That can both combine different
+problems and split the same problem across multiple tickets.</p> <h2>Proposed rule</h2> <p>Deduplicate repeated export rows by report ID first. For each distinct report, resolve its
+tenant and inspect its channel, form version and locale. Use the supported cause model as
+the starting classification, then check whether the observed behavior agrees. Merge only
+when the evidence supports the same cause. Keep unknown tenants and conflicting evidence
+open for investigation; a subject match alone is insufficient.</p> <!> <h2>Consequences</h2> <p>Triage needs more context than a subject line. In return, engineering gets a separate
+ticket for each established cause, a distinct-report count and traceable evidence. Unusual
+symptoms stay visible as follow-up questions without becoming a second count of the same report.</p> <!>`,1);function y(e,t){let u=a(t,[`children`,`$$slots`,`$$events`,`$$legacy`]);s(e,i(()=>u,()=>d,{children:(e,t)=>{var i=v(),a=n(r(i),10);c(a,{});var s=n(a,6);l(s,{get signature(){return _}}),o(e,i)},$$slots:{default:!0}}))}export{y as n,u as t};

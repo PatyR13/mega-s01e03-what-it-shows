@@ -1,0 +1,70 @@
+---
+layout: runbook
+title: '#4471 review: two date problems hidden by one ticket'
+owner: Codex with Patrycja Rybak
+status: reviewed
+reviewed: 2026-12-04
+signature: 'Codex | S01E03 | support review | 2026-12-04'
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import DedupeExplorer from '#lib/kb/DedupeExplorer.svelte';
+  import ReviewFindings from '#lib/kb/ReviewFindings.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+The [original incident page](/kb/incidents/4471/) says one issue and one queued fix. Its rendered
+table contradicts that claim: the supplied classification identifies a parser problem and a
+separate booking-form hint problem. This review uses the **4 October 2026 export**; it is not
+evidence that either problem has since been fixed.
+
+## Problems to track separately
+
+**Parser:** the shared parser reads month first for day-first tenants. A day-first date such
+as 7 April can become 4 July. This covers the app and email channels, plus the older form
+path. For example, R-41200 at harbour.dental reports exactly that swap. Fix the parser’s
+interpretation using the tenant’s date convention, and verify the resulting calendar date.
+
+**Form hint:** booking-v3 prints `MM/DD/YYYY` even for day-first tenants, while the form reads
+the input in the tenant’s order. Correct the hint and validate its agreement with parsing.
+This affects form reports at alder.physio, copper.studio and pale.harbour. R-41230,
+R-41241 and R-41251 provide examples. Changing the shared parser alone does not correct this hint.
+
+These are classifications from the desk’s executable model, not independently reproduced
+production defects. Intake’s browser locale and `meta.intakeTag` are guesses, not the
+tenant configuration. Resolve the tenant, ask `Intl.DateTimeFormat` for its date order,
+and combine that with the channel and booking form using `causeOf`.
+
+<ReviewFindings />
+
+## The original components, rendered from the export
+
+<CauseTable ticket={4471} />
+
+<QueueTimeline ticket={4471} />
+
+## A subject match is not a cause match
+
+The [triage page](/kb/triage/dedupe/) says to merge by subject alone, but its executable
+explorer compares causes. Identical subjects can hide different causes; different subjects
+can describe the same cause. Unknown tenants remain unresolved and need investigation.
+
+<DedupeExplorer />
+
+The old triage page and decision were reviewed in June 2024. The layout flags them stale
+after 180 days. A status of “accepted” is historical approval, not proof that the rule still
+works. [Decision 0002](/kb/decisions/0002-dedupe-by-cause/) proposes a replacement; the
+accepted decision 0001 remains unchanged until the desk makes its decision.
+
+## Evidence and limits
+
+The report export, tenant directory, `causes.ts`, `desk-notes.json`, and the rendered
+components above support this review. `npm run analyze` writes a complete ID-to-cause
+audit to `evidence/report-audit.json`. Each ID is counted once across the proposed tickets.
+The source export alone cannot establish whether the unusual timing reports share a
+different production fault. Collect the original input, tenant, channel, form version,
+expected date, actual date and time zone before making that call.
+
+<RenderStamp {signature} />

@@ -1,0 +1,40 @@
+---
+layout: runbook
+title: '0002 · Propose merging by cause, not subject'
+owner: Codex with Patrycja Rybak
+status: proposed
+reviewed: 2026-12-04
+signature: 'Codex | S01E03 | dedupe proposal | 2026-12-04'
+---
+
+<script>
+  import DedupeExplorer from '#lib/kb/DedupeExplorer.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+**Proposed replacement for:** [decision 0001](/kb/decisions/0001-dedupe-by-subject/).
+The desk has not accepted this proposal. The existing accepted record is preserved.
+
+## Why change the rule
+
+The [review of #4471](/kb/incidents/4471-review/) shows that a single ticket can contain
+separate causes. The old rule considers only the subject. That can both combine different
+problems and split the same problem across multiple tickets.
+
+## Proposed rule
+
+Deduplicate repeated export rows by report ID first. For each distinct report, resolve its
+tenant and inspect its channel, form version and locale. Use the supported cause model as
+the starting classification, then check whether the observed behavior agrees. Merge only
+when the evidence supports the same cause. Keep unknown tenants and conflicting evidence
+open for investigation; a subject match alone is insufficient.
+
+<DedupeExplorer />
+
+## Consequences
+
+Triage needs more context than a subject line. In return, engineering gets a separate
+ticket for each established cause, a distinct-report count and traceable evidence. Unusual
+symptoms stay visible as follow-up questions without becoming a second count of the same report.
+
+<RenderStamp {signature} />
