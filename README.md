@@ -84,9 +84,13 @@ Verified on Node 26.13.1 / npm 11.20.0: clean installation from the lockfile usi
 `npm ci --offline --cache ../support-kb/.npm-cache --no-audit --no-fund` in a fresh
 verification directory, analysis, all three tests, and production build. Playwright
 confirmed the review is indexed, all review links return successfully, the signature
-renders as `DR-NQPX-W3P2`, and changing the channel changes the dedupe verdict while
+renders as `DR-YWJB-CH2R`, and changing the channel changes the dedupe verdict while
 changing only the subject does not. No JavaScript page errors were observed.
 Screenshots are `evidence/review-desktop.png` and `evidence/triage-stale.png`.
+On 7 December 2026, both added pages were signed with the exact course-issued ticket,
+the review incorporated the desk's closure outcomes, and the static build and browser
+checks passed again. The author signature is intentionally published as required by the
+course; private proof files and exchange logs remain outside this repository.
 The build emits a non-blocking alias deprecation warning; the original `#lib` imports
 are preserved. The browser's optional favicon request returns 404.
 

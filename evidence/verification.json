@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-04",
+  "checkedOn": "2026-12-07",
   "node": "26.13.1",
   "cleanInstall": "passed, npm ci offline from lockfile and cached packages in fresh directory",
   "analysis": "passed, 427 rows / 412 unique IDs / 379 parser / 33 hint",
@@ -15,12 +15,18 @@
     "initialVerdict": "different causes ? keep apart",
     "changedChannelVerdict": "same cause ? merge",
     "changedSubjectVerdict": "same cause ? merge",
-    "deskRef": "DR-NQPX-W3P2",
-    "oldTriageStaleDays": 906
+    "deskRef": "DR-YWJB-CH2R",
+    "oldTriageStaleDays": 909,
+    "engineeringOutcomes": {
+      "parser": "fixed; completed",
+      "hint": "wontfix; not planned; booking-v3 retired"
+    },
+    "previewMethod": "Playwright serves generated files through local route.fulfill; no external preview host"
   },
   "limitations": [
     "Optional favicon request returns 404",
     "SvelteKit alias configuration emits deprecation warning",
     "Production scheduling product is not included; proposed reproductions have not been run against it"
-  ]
+  ],
+  "signatureCheck": "Both added pages use the exact start-challenge ticket; RenderStamp produces the desk reference above."
 }

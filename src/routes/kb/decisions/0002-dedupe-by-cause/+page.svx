@@ -3,8 +3,8 @@ layout: runbook
 title: '0002 · Propose merging by cause, not subject'
 owner: Codex with Patrycja Rybak
 status: proposed
-reviewed: 2026-12-04
-signature: 'Codex | S01E03 | dedupe proposal | 2026-12-04'
+reviewed: 2026-12-07
+signature: "v1.eyJzdWIiOiI3NDciLCJhdWQiOiJjaGFsbGVuZ2U6d2hhdC1pdC1zaG93cyIsImlhdCI6MTc5NjYyODgwOCwiZXhwIjoxNzk2NzE1MjA4fQ.cr5gE7e2ycZyjuW5dHYru2KIgAXT06sAoyAVhwd1K88"
 ---
 
 <script>

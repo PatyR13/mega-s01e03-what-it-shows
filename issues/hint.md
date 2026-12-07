@@ -2,6 +2,17 @@
 
 Report count: **33 unique reports** in #4471.
 
+## Resolution: wontfix
+
+The support desk's engineering update marks #4471 closed on 5 October 2026.
+Hint outcome: **WON'T FIX**: booking-v3 form retired.
+GitHub closure reason: not planned. Resolution label: `wontfix`.
+
+Source: https://hq.mega.dev/challenges/what-it-shows (engineering update, checked 7 December 2026).
+The form was retired; no hint fix is claimed. The proposed implementation below is historical and is no longer planned. The original report count remains evidence of the separate problem.
+
+## Original report and proposed verification
+
 The desk merged these reports into parser ticket #4471, but the supplied `causeOf` model identifies a distinct **hint** problem.
 
 booking-v3 displays `MM/DD/YYYY` for day-first tenants while the form reads dates in the tenant's order. Someone following the displayed hint can submit the wrong date even if the form's tenant-aware interpretation works as designed. A shared parser fix alone does not align this hint.

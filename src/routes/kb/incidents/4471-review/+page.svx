@@ -2,9 +2,9 @@
 layout: runbook
 title: '#4471 review: two date problems hidden by one ticket'
 owner: Codex with Patrycja Rybak
-status: reviewed
-reviewed: 2026-12-04
-signature: 'Codex | S01E03 | support review | 2026-12-04'
+status: closed
+reviewed: 2026-12-07
+signature: "v1.eyJzdWIiOiI3NDciLCJhdWQiOiJjaGFsbGVuZ2U6d2hhdC1pdC1zaG93cyIsImlhdCI6MTc5NjYyODgwOCwiZXhwIjoxNzk2NzE1MjA4fQ.cr5gE7e2ycZyjuW5dHYru2KIgAXT06sAoyAVhwd1K88"
 ---
 
 <script>
@@ -17,18 +17,34 @@ signature: 'Codex | S01E03 | support review | 2026-12-04'
 
 The [original incident page](/kb/incidents/4471/) says one issue and one queued fix. Its rendered
 table contradicts that claim: the supplied classification identifies a parser problem and a
-separate booking-form hint problem. This review uses the **4 October 2026 export**; it is not
-evidence that either problem has since been fixed.
+separate booking-form hint problem. This review starts with the **4 October 2026 export**.
+The later engineering update below records the outcomes reported by the desk.
 
-## Problems to track separately
+## Engineering update: closed 5 October 2026
+
+The [course challenge page](https://hq.mega.dev/challenges/what-it-shows) now reports
+that the desk closed #4471 on 5 October 2026. Checked on 7 December 2026:
+
+| Problem | Desk outcome | GitHub ticket |
+| --- | --- | --- |
+| Parser | **Fixed**: `fix(dates): parse dd/mm for eu locales` | [#1: completed, fixed](https://github.com/PatyR13/mega-s01e03-what-it-shows/issues/1) |
+| Hint | **Won't fix**: booking-v3 form retired | [#2: not planned, wontfix](https://github.com/PatyR13/mega-s01e03-what-it-shows/issues/2) |
+
+Closing the retired form's ticket does not mean its hint was repaired. These outcomes
+come from the desk's update; this repository does not contain the production patch.
+The report counts below remain historical counts from the export, including the flagged
+symptoms. Closure does not establish an independent explanation for those symptoms.
+
+## Problems identified before closure
 
 **Parser:** the shared parser reads month first for day-first tenants. A day-first date such
 as 7 April can become 4 July. This covers the app and email channels, plus the older form
-path. For example, R-41200 at harbour.dental reports exactly that swap. Fix the parser’s
-interpretation using the tenant’s date convention, and verify the resulting calendar date.
+path. For example, R-41200 at harbour.dental reports exactly that swap. The proposed remediation was to correct
+interpretation using the tenant’s date convention and verify the resulting calendar date.
 
 **Form hint:** booking-v3 prints `MM/DD/YYYY` even for day-first tenants, while the form reads
-the input in the tenant’s order. Correct the hint and validate its agreement with parsing.
+the input in the tenant’s order. The original proposal was to correct the hint and validate its agreement with parsing;
+the desk subsequently retired the form.
 This affects form reports at alder.physio, copper.studio and pale.harbour. R-41230,
 R-41241 and R-41251 provide examples. Changing the shared parser alone does not correct this hint.
 

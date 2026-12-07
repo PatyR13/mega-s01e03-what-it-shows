@@ -2,6 +2,17 @@
 
 Report count: **379 unique reports** in #4471.
 
+## Resolution: fixed
+
+The support desk's engineering update marks #4471 closed on 5 October 2026.
+Parser outcome: **FIXED**: `fix(dates): parse dd/mm for eu locales`.
+GitHub closure reason: completed. Resolution label: `fixed`.
+
+Source: https://hq.mega.dev/challenges/what-it-shows (engineering update, checked 7 December 2026).
+This records the desk's reported fix; it does not claim that this repository implements or independently verifies the production patch. The original report count and flagged symptoms below remain historical evidence.
+
+## Original report and proposed verification
+
 The desk merged these reports into #4471 and marked the ticket known. The supplied `causeOf` model classifies them as **parser**, using tenant locale and channel rather than intake tags.
 
 The shared parser reads month first for day-first tenants. A reported 7 April booking becomes 4 July (R-41200, harbour.dental, app, en-GB, booking-v2). R-41201 reports the inverse swap. R-41205 is another parser report even though intake tagged it as hint.
